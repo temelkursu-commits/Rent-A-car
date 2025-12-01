@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Kasıbın dostu Rent A car</title>
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #f3f3f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ====== HEADER ====== */
+        header {
+            background: linear-gradient(45deg, #222, #444);
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .title {
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        header .phone {
+            font-size: 18px;
+            background: #ffcc00;
+            padding: 8px 18px;
+            border-radius: 6px;
+            color: #222;
+            font-weight: bold;
+        }
+
+        /* ====== GALLERY ====== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .car-box {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+        }
+
+        .car-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-box img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .car-info {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .car-info h3 {
+            margin: 5px 0 10px;
+            font-size: 20px;
+        }
+
+        .car-info p {
+            margin: 4px 0;
+            font-size: 15px;
+        }
+
+        .price-box {
+            margin-top: 10px;
+            padding: 10px;
+            background: #ffcc00;
+            color: #222;
+            font-weight: bold;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* ====== MODAL ====== */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            padding-top: 60px; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            color: #333;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-content img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="title">Kasıbın dostu Rent A car</div>
+    <div class="phone">📞 +99450 123 45 67</div>
+</header>
+
+<div class="gallery">
+    <!-- ====== 1-6 Avtomobillər ====== -->
+    <div class="car-box">
+        <img src="1.jpg" alt="Nissan" class="car-img" data-model="Tiida" data-year="2018" data-engine="1.6L" data-color="Ağ">
+        <div class="car-info">
+            <h3>Nissan</h3>
+            <p><b>Model:</b> -Tiida</p>
+            <p><b>Aylıq:</b> -500AZN</p>
+            <p><b>Günlük:</b> -25AZN</p>
+            <div class="price-box">İcarə</div>
+        </div>
+    </div>
+
+    <div class="car-box">
+        <img src="2.jpg" alt="Opel" class="car-img" data-model="Vectra" data-year="2017" data-engine="1.8L" data-color="Göy">
+        <div class="car-info">
+            <h3>Opel</h3>
+            <p><b>Model:</b> -Vectra</p>
+            <p><b>Aylıq:</b> -250AZN</p>
+            <p><b>Günlük:</b> -15AZN</p>
+            <div class="price-box">İcarə</div>
+        </div>
+    </div>
+
+    <div class="car-box">
+        <img src="3.jpg" alt="Toyota" class="car-img" data-model="Prius" data-year="2019" data-engine="1.8L Hybrid" data-color="yaş asfalt">
+        <div class="car-info">
+            <h3>Toyota</h3>
+            <p><b>Model:</b> -Prius</p>
+            <p><b>Aylıq:</b> -400AZN</p>
+            <p><b>Günlük:</b> -25AZN</p>
+            <div class="price-box">İcarə</div>
+        </div>
+    </div>
+
+    <div class="car-box">
+        <img src="4.jpg" alt="Lada" class="car-img" data-model="2107" data-year="2015" data-engine="1.5L" data-color="Qara">
+        <div class="car-info">
+            <h3>Lada</h3>
+            <p><b>Model:</b> -2107</p>
+            <p><b>Aylıq:</b> -300AZN</p>
+            <p><b>Günlük:</b> -20AZN</p>
+            <div class="price-box">İcarə</div>
+        </div>
+    </div>
+
+    <div class="car-box">
+        <img src="5.jpg" alt="Hunday" class="car-img" data-model="Elantra Sport" data-year="2020" data-engine="2.0L" data-color="Ağ">
+        <div class="car-info">
+            <h3>Hunday</h3>
+            <p><b>Model:</b> -Elantra Sport</p>
+            <p><b>Aylıq:</b> -600AZN</p>
+            <p><b>Günlük :</b> -30AZN</p>
+            <div class="price-box">İcarə</div>
+        </div>
+    </div>
+
+    <div class="car-box">
+        <img src="6.jpg" alt="Kia" class="car-img" data-model="Optima" data-year="2021" data-engine="2.4L" data-color="Qara">
+        <div class="car-info">
+            <h3>Kia</h3>
+            <p><b>Model:</b> -Optima</p>
+            <p><b>Aylıq:</b> -700AZN</p>
+            <p><b>Günlük:</b> -35AZN</p>
+            <div class="price-box">İcarə</div>
+        </div>
+    </div>
+
+    <!-- ====== 7-20 Boş yerlər ====== -->
+    <!-- Eyni strukturu təkrar edirik -->
+    <!-- 7 -->
+    <div class="car-box">
+        <img src="7.jpg" alt="Lada" class="car-img" 
+             data-model="Priora" data-year="2008" data-engine="2.0L" data-color="Göy">
+        <div class="car-info">
+            <h3>Lada</h3>
+            <p><b>Model:</b> -Priora</p>
+            <p><b>Aylıq:</b> -350AZN</p>
+            <p><b>Günlük:</b> -25AZN</p>
+            <div class="price-box">İcarə</div>
+        </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="car-box">
+        <img src="placeholder.jpg" alt="Boş Yer" class="car-img" 
+             data-model="Məlumat yoxdur" data-year="Məlumat yoxdur" data-engine="Məlumat yoxdur" data-color="Məlumat yoxdur">
+        <div class="car-info">
+            <h3>Boş Yer</h3>
+            <p><b>Model:</b> -</p>
+            <p><b>Aylıq:</b> -</p>
+            <p><b>Günlük:</b> -</p>
+            <div class="price-box">İcarə</div>
+        </div>
+    </div>
+
+    <!-- 9-20 oxşar şəkildə -->
+    <div class="car-box"><img src="placeholder.jpg" alt="Boş Yer" class="car-img" data-model="Məlumat yoxdur" data-year="Məlumat yoxdur" data-engine="Məlumat yoxdur" data-color="Məlumat yoxdur"><div class="car-info"><h3>Boş Yer</h3><p><b>Model:</b> -</p><p><b>Aylıq:</b> -</p><p><b>Günlük:</b> -</p><div class="price-box">İcarə</div></div></div>
+<div class="car-box"><img src="placeholder.jpg" alt="Boş Yer" class="car-img" data-model="Məlumat yoxdur" data-year="Məlumat yoxdur" data-engine="Məlumat yoxdur" data-color="Məlumat yoxdur"><div class="car-info"><h3>Boş Yer</h3><p><b>Model:</b> -</p><p><b>Aylıq:</b> -</p><p><b>Günlük:</b> -</p><div class="price-box">İcarə</div></div></div>
+<div class="car-box"><img src="placeholder.jpg" alt="Boş Yer" class="car-img" data-model="Məlumat yoxdur" data-year="Məlumat yoxdur" data-engine="Məlumat yoxdur" data-color="Məlumat yoxdur"><div class="car-info"><h3>Boş Yer</h3><p><b>Model:</b> -</p><p><b>Aylıq:</b> -</p><p><b>Günlük:</b> -</p><div class="price-box">İcarə</div></div></div>
+<div class="car-box"><img src="placeholder.jpg" alt="Boş Yer" class="car-img" data-model="Məlumat yoxdur" data-year="Məlumat yoxdur" data-engine="Məlumat yoxdur" data-color="Məlumat yoxdur"><div class="car-info"><h3>Boş Yer</h3><p><b>Model:</b> -</p><p><b>Aylıq:</b> -</p><p><b>Günlük:</b> -</p><div class="price-box">İcarə</div></div></div>
+<div class="car-box"><img src="placeholder.jpg" alt="Boş Yer" class="car-img" data-model="Məlumat yoxdur" data-year="Məlumat yoxdur" data-engine="Məlumat yoxdur" data-color="Məlumat yoxdur"><div class="car-info"><h3>Boş Yer</h3><p><b>Model:</b> -</p><p><b>Aylıq:</b> -</p><p><b>Günlük:</b> -</p><div class="price-box">İcarə</div></div></div>
+<div class="car-box"><img src="placeholder.jpg" alt="Boş Yer" class="car-img" data-model="Məlumat yoxdur" data-year="Məlumat yoxdur" data-engine="Məlumat yoxdur" data-color="Məlumat yoxdur"><div class="car-info"><h3>Boş Yer</h3><p><b>Model:</b> -</p><p><b>Aylıq:</b> -</p><p><b>Günlük:</b> -</p><div class="price-box">İcarə</div></div></div>
+<div class="car-box"><img src="placeholder.jpg" alt="Boş Yer" class="car-img" data-model="Məlumat yoxdur" data-year="Məlumat yoxdur" data-engine="Məlumat yoxdur" data-color="Məlumat yoxdur"><div class="car-info"><h3>Boş Yer</h3><p><b>Model:</b> -</p><p><b>Aylıq:</b> -</p><p><b>Günlük:</b> -</p><div class="price-box">İcarə</div></div></div>
+<div class="car-box"><img src="placeholder.jpg" alt="Boş Yer" class="car-img" data-model="Məlumat yoxdur" data-year="Məlumat yoxdur" data-engine="Məlumat yoxdur" data-color="Məlumat yoxdur"><div class="car-info"><h3>Boş Yer</h3><p><b>Model:</b> -</p><p><b>Aylıq:</b> -</p><p><b>Günlük:</b> -</p><div class="price-box">İcarə</div></div></div>
+
+</div> <!-- gallery end -->
+
+<!-- Modal -->
+<div id="carModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <img id="modalImg" src="" alt="">
+        <h2 id="modalTitle"></h2>
+        <p><b>Model:</b> <span id="modalModel"></span></p>
+        <p><b>İl:</b> <span id="modalYear"></span></p>
+        <p><b>Mühərrik:</b> <span id="modalEngine"></span></p>
+        <p><b>Rəng:</b> <span id="modalColor"></span></p>
+    </div>
+</div>
+
+<script>
+// Modal funksiyası
+const modal = document.getElementById("carModal");
+const modalImg = document.getElementById("modalImg");
+const modalTitle = document.getElementById("modalTitle");
+const modalModel = document.getElementById("modalModel");
+const modalYear = document.getElementById("modalYear");
+const modalEngine = document.getElementById("modalEngine");
+const modalColor = document.getElementById("modalColor");
+const span = document.getElementsByClassName("close")[0];
+
+document.querySelectorAll('.car-img').forEach(img => {
+    img.addEventListener('click', () => {
+        modal.style.display = "block";
+        modalImg.src = img.src;
+        modalTitle.textContent = img.alt;
+        modalModel.textContent = img.dataset.model;
+        modalYear.textContent = img.dataset.year;
+        modalEngine.textContent = img.dataset.engine;
+        modalColor.textContent = img.dataset.color;
+    });
+});
+
+// Modal bağlama düyməsi
+span.onclick = function() {
+    modal.style.display = "none";
+}
+
+// Modalın arxa hissəsinə kliklə bağlama
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
